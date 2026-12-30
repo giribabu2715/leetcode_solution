@@ -1,17 +1,14 @@
 class Solution:
     def myPow(self, x: float, n: int) -> float:
-        '''def power(x,n):
-            if n==0:
+
+        def function(base=x, exponent=abs(n)):
+            if exponent == 0:
                 return 1
-            half=power(x,n//2)
-            if n%2==0:
-                return half*half
+            elif exponent % 2 == 0:
+                return function(base * base, exponent // 2)
             else:
-                return x*half*half
-            if n<0:
-                result=power(x,-n)
-                if result!=0:
-                    return 1/result
-                else:
-                    return float('inf')'''
-        return pow(x,n)
+                return base * function(base * base, (exponent - 1) // 2)
+
+        f = function()
+        
+        return float(f) if n >= 0 else 1/f
