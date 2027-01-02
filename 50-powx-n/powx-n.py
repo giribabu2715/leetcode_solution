@@ -7,8 +7,12 @@ class Solution:
             elif exponent % 2 == 0:
                 return function(base * base, exponent // 2)
             else:
-                return base * function(base * base, (exponent - 1) // 2)
+                return base * function(base * base, (exponent ) // 2)
 
         f = function()
+
         
-        return float(f) if n >= 0 else 1/f
+        if n<0:
+            return 1/f
+        else:
+            return float(f)
